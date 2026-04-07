@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    
+     <nav class="navbar">
+        
+    <div class="logo">RESTAURANTE RAIZES DO NORDESTE</div>
+    
+    
+   <input type="checkbox" id="toggler">
+    <label for="toggler" class="menu-icon">&#9776;</label>
+
+    <ul class="nav-links">
+        <li><a href="index.html">Início</a></li>
+        <li><a href="pedidos.html">Fazer Pedido</a></li>
+         <li><a href="cadastro.html" class="btn-cadastro">Cadastre-se</a></li>
+      <!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Delivery App</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: #f0f2f5;
+    }
+
+    header {
+      background: #ff4d4d;
+      color: white;
+      padding: 15px;
+      text-align: center;
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    .container {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 20px;
+      padding: 20px;
+    }
+
+    .menu {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 15px;
+    }
+
+    .item {
+      background: white;
+      border-radius: 15px;
+      padding: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      text-align: center;
+      transition: 0.2s;
+    }
+
+    .item:hover {
+      transform: scale(1.05);
+    }
+
+    .item h4 {
+      margin: 10px 0 5px;
+    }
+
+    .item button {
+      background: #ff4d4d;
+      color: white;
+      border: none;
+      padding: 8px;
+      border-radius: 8px;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .cart {
+      background: white;
+      border-radius: 15px;
+      padding: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      display: flex;
+      flex-direction: column;
+      height: fit-content;
+    }
+
+    .cart h2 {
+      margin-top: 0;
+    }
+
+    .cart ul {
+      list-style: none;
+      padding: 0;
+      max-height: 200px;
+      overflow-y: auto;
+    }
+
+    .cart li {
+      padding: 5px 0;
+      border-bottom: 1px solid #eee;
+    }
+
+    .total {
+      font-size: 18px;
+      font-weight: bold;
+      margin-top: 10px;
+    }
+
+    select, button.finalizar {
+      margin-top: 10px;
+      padding: 8px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      width: 100%;
+    }
+
+    .finalizar {
+      background: #28a745;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    .comanda {
+      margin-top: 15px;
+      font-size: 14px;
+      background: #fafafa;
+      padding: 10px;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<header> Restaurante raizes do nordeste</header>
+
+<div class="container">
+
+  <div class="menu" id="menu"></div>
+
+  <div class="cart">
+    <h2>🛒 Carrinho</h2>
+    <ul id="carrinho"></ul>
+
+    <div class="total">Total: R$ <span id="total">0</span></div>
+
+    <select id="tipoPedido">
+      <option value="Retirada">Retirada</option>
+      <option value="Delivery">Delivery</option>
+    </select>
+
+    <select id="pagamento">
+      <option>Pix</option>
+      <option>Crédito</option>
+      <option>Débito</option>
+      <option>Dinheiro</option>
+    </select>
+
+    <button class="finalizar" onclick="finalizarPedido()">Finalizar Pedido</button>
+
+    <div class="comanda" id="comanda"></div>
+  </div>
+
+</div>
+
+<script>
+const produtos = [
+  { nome: "cuzcuz com queijo", preco: 15 },
+  { nome: "cuzcuz com bacon", preco: 30 },
+  { nome: "cuzcuz na manteiga", preco: 23 },
+  { nome: "cuzcuz com carne", preco: 25 },
+  { nome: "cuzcuz com frango", preco: 15 },
+  { nome: "cuzcuz doce", preco: 8 },
+];
+
+let carrinho = [];
+
+const menu = document.getElementById("menu");
+
+produtos.forEach((produto, index) => {
+  const div = document.createElement("div");
+  div.classList.add("item");
+
+  div.innerHTML = `
+    <h4>${produto.nome}</h4>
+    <p>R$ ${produto.preco}</p>
+    <button onclick="adicionar(${index})">Adicionar</button>
+  `;
+
+  menu.appendChild(div);
+});
+
+function adicionar(index) {
+  carrinho.push(produtos[index]);
+  atualizarCarrinho();
+}
+
+function atualizarCarrinho() {
+  const lista = document.getElementById("carrinho");
+  const totalEl = document.getElementById("total");
+
+  lista.innerHTML = "";
+  let total = 0;
+
+  carrinho.forEach(item => {
+    const li = document.createElement("li");
+    li.textContent = `${item.nome} - R$ ${item.preco}`;
+    lista.appendChild(li);
+    total += item.preco;
+  });
+
+  totalEl.textContent = total;
+}
+
+function finalizarPedido() {
+  const tipo = document.getElementById("tipoPedido").value;
+  const pagamento = document.getElementById("pagamento").value;
+  const total = document.getElementById("total").textContent;
+
+  const comanda = document.getElementById("comanda");
+
+  comanda.innerHTML = `
+    <strong>Itens:</strong><br>
+    ${carrinho.map(item => `${item.nome}<br>`).join("")}
+    <br><strong>Total:</strong> R$ ${total}<br>
+    <strong>Tipo:</strong> ${tipo}<br>
+    <strong>Pagamento:</strong> ${pagamento}
+  `;
+}
+</script>
+
+</body>
+</html>
+
+<footer class="footer">
+  <div class="footer-container">
+    <p>© 2026 SeuSite. Todos os direitos reservados.</p>
+    <P>siga nus nas redes sociais</P>
+    <div class="social-icons">
+      <a href="https://facebook.com" target="_blank">Facebook</a>
+      <a href="https://instagram.com" target="_blank">Instagram</a>
+      <a href="https://twitter.com" target="_blank">Twitter</a>
+      <a href="https://youtube.com" target="_blank">YouTube</a>
+    </div>
+  </div>
+</footer>
+   
+    
+
+
+</body>
+</html>

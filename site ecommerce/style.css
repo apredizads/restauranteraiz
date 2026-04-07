@@ -1,0 +1,323 @@
+.modal-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(227, 178, 178, 0.85);
+    backdrop-filter: blur(8px);
+    display: none; /* Escondido por padrão */
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+}
+
+.modal-content {
+    max-width: 500px;
+    width: 90%;
+    padding: 40px;
+    border: 1px solid var(--border);
+    animation: modalPop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.modal-body {
+    font-size: 0.9rem;
+    color: #ccc;
+    max-height: 300px;
+    overflow-y: auto;
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.btn-entendi {
+    width: 100%;
+    background: var(--gold) !important;
+    color: black !important;
+    font-weight: bold;
+}
+
+@keyframes modalPop {
+    from { opacity: 0; transform: scale(0.8); }
+    to { opacity: 1; transform: scale(1); }
+}
+/* Animação de Entrada */
+@keyframes fadeInSlide {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Classe que será aplicada nas seções principais */
+.fade-in {
+    animation: fadeInSlide 0.8s ease-out forwards;
+}
+
+/* Efeito de hover suave nos links do menu */
+nav .links a {
+    position: relative;
+}
+
+nav .links a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 1px;
+    bottom: -5px;
+    left: 0;
+    background-color: var(--gold);
+    transition: width 0.3s ease;
+}
+
+nav .links a:hover::after {
+    width: 100%;
+}
+:root {
+    --gold: #c5a059;
+    --dark: #0a0a0a;
+    --glass: rgba(255, 255, 255, 0.03);
+    --border: rgba(197, 160, 89, 0.2);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Playfair Display', serif; }
+
+body { background: var(--dark); color: white; line-height: 1.6; }
+
+/* Menu Elegante */
+nav {
+    display: flex; justify-content: space-around; align-items: center;
+    padding: 20px; background: rgba(0,0,0,0.8); backdrop-filter: blur(10px);
+    position: fixed; width: 100%; top: 0; z-index: 1000; border-bottom: 1px solid var(--border);
+}
+
+nav a { color: white; text-decoration: none; font-weight: 300; transition: 0.3s; }
+nav a:hover { color: var(--gold); letter-spacing: 1px; }
+
+/* Cards de Pratos */
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; padding: 100px 5%; }
+
+.card {
+    background: var(--glass); border: 1px solid var(--border);
+    padding: 20px; border-radius: 15px; text-align: center; transition: transform 0.4s;
+}
+
+.card:hover { transform: translateY(-10px); border-color: var(--gold); }
+
+.card img { width: 100%; border-radius: 10px; margin-bottom: 15px; }
+
+button {
+    background: transparent; border: 1px solid var(--gold); color: var(--gold);
+    padding: 10px 25px; cursor: pointer; transition: 0.3s; text-transform: uppercase;
+}
+
+button:hover { background: var(--gold); color: black; }
+/* --- ANIMAÇÃO DOS LINKS --- */
+.nav-links a {
+    position: relative;
+    padding-bottom: 5px;
+}
+
+/* Cria a linha invisível embaixo */
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: 0;
+    left: 0;
+    background-color: #ff9f43;
+    transition: width 0.3s ease; /* Faz a linha crescer suavemente */
+}
+
+/* Quando passa o mouse, a linha cresce */
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+/* --- RESPONSIVIDADE (PARA CELULAR) --- */
+
+/* Esconde o checkbox e o ícone por padrão no PC */
+#toggler, .menu-icon {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .menu-icon {
+        display: block;
+        font-size: 28px;
+        cursor: pointer;
+    }
+
+    .nav-links {
+        display: none; /* Esconde o menu no celular */
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background-color: rgba(188, 177, 177, 0.9);
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .nav-links li {
+        margin: 20px 0;
+    }
+
+    /* Quando o checkbox é marcado, o menu aparece */
+    #toggler:checked ~ .nav-links {
+        display: flex;
+    }
+}
+/* Container Centralizado */
+.cadastro-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 100px 20px;
+    min-height: 100vh;
+    background-color: #f4f7f6; /* Fundo suave para destacar o card */
+}
+
+.form-box {
+    background: white;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(232, 226, 226, 0.1);
+    max-width: 500px;
+    width: 100%;
+}
+
+.form-box h2 {
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.form-box p {
+    margin-bottom: 25px;
+    color: #666;
+    font-size: 0.9rem;
+}
+
+/* Inputs e Labels */
+.input-group {
+    margin-bottom: 15px;
+    display: flex;
+    flex-direction: column;
+}
+
+.input-row {
+    display: flex;
+    gap: 15px;
+}
+
+label {
+    font-size: 0.85rem;
+    font-weight: bold;
+    margin-bottom: 5px;
+    color: #444;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: #f4f6f8;
+}
+
+header {
+    background: #e74c3c;
+    color: white;
+    padding: 15px;
+    text-align: center;
+}
+
+.container {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 15px;
+    padding: 20px;
+}
+
+section {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 3px 8px rgba(241, 235, 235, 0.1);
+}
+
+.item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.item button {
+    background: #27ae60;
+    border: none;
+    color: white;
+    font-size: 18px;
+    padding: 5px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.item button:hover {
+    background: #219150;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 5px;
+}
+
+.cart-item button {
+    background: red;
+    border: none;
+    color: white;
+    padding: 2px 6px;
+    cursor: pointer;
+    border-radius: 3px;
+}
+
+.total {
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.payment label {
+    display: block;
+    margin-bottom: 5px;
+}
+
+.finalizar {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+    background: #f39c12;
+    border: none;
+    color: white;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+#comanda {
+    margin-top: 15px;
+    background: #ecf0f1;
+    padding: 10px;
+    border-radius: 8px;
+}
+.container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    padding: 20px;
+    gap: 20px;
+}
+
+section {
+    min-height: 200px;
+}
+.menu {
+    border: 2px solid red;
+}

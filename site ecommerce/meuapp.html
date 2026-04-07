@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Minas Burguer</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #1a1a1a, #8B0000);
+    color: white;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 20px;
+}
+
+h1 {
+    text-align: center;
+    color: #ffcc00;
+}
+
+.menu {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.item {
+    background: rgba(255,255,255,0.08);
+    border-radius: 15px;
+    padding: 15px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.item:hover {
+    transform: scale(1.05);
+}
+
+.item img {
+    width: 100%;
+    border-radius: 10px;
+}
+
+button {
+    margin-top: 10px;
+    padding: 10px;
+    border: none;
+    background: #ffcc00;
+    color: black;
+    font-weight: bold;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.form {
+    margin-top: 30px;
+    background: rgba(0,0,0,0.4);
+    padding: 20px;
+    border-radius: 15px;
+}
+
+input, select {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+    border-radius: 8px;
+    border: none;
+}
+
+.total {
+    margin-top: 20px;
+    font-size: 20px;
+    color: #ffcc00;
+}
+
+.whatsapp {
+    margin-top: 20px;
+    width: 100%;
+    padding: 15px;
+    background: #25d366;
+    color: white;
+    font-size: 18px;
+    border-radius: 12px;
+}
+
+.cancelar {
+    margin-top: 10px;
+    width: 100%;
+    padding: 12px;
+    background: #ff4444;
+    color: white;
+    font-size: 16px;
+    border-radius: 10px;
+}
+
+
+
+
+
+.bairros {
+    margin-top: 10px;
+    font-size: 14px;
+    color: #ddd;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🍔 Minas Burguer</h1>
+
+<div class="menu">
+
+<div class="item">
+<img src="transferir (10).jpeg" class="img-pequena">
+<h3>dus deuses</h3>
+<h4>pão brioche, blend de carne, queijo mussarela , cebola caramelizada , bacon em pedaços,molho cheddar</h4>
+<p>R$ 19,00</p>
+<button onclick="addItem('dus deuses',19)">Adicionar</button>
+</div>
+
+
+<div class="item">
+<img src="https://i.imgur.com/5KXgq0E.jpg">
+<h3>supremo</h3>
+<h4>pão brioche, blend de carne, queijo mussarela , cebola caramelizada , bacon , tomate , molho barbecue , molho de requeijão cremoso</h4>
+<p>R$ 20,00</p>
+<button onclick="addItem('supremo',20)">Adicionar</button>
+</div>
+
+<div class="item">
+<img src="https://i.imgur.com/5KXgq0E.jpg">
+<h3>trem bão</h3>
+<h4>pão brioche, 2 blend de carne, queijo mussarela , cebola caramelizada , maionese verde , molho barbecue</h4>
+<p>R$ 22,00</p>
+<button onclick="addItem('trem bão',22)">Adicionar</button>
+</div>
+
+<div class="item">
+<img src="https://i.imgur.com/5KXgq0E.jpg">
+<h3>simplão</h3>
+<h4>pão brioche, blend de carne, queijo mussarela , cebola caramelizada , tomate ,maionese verde</h4>
+<p>R$ 16,00</p>
+<button onclick="addItem('simplão',16)">Adicionar</button>
+</div>
+
+<div class="item">
+<img src="https://i.imgur.com/5KXgq0E.jpg">
+<h3>premiun</h3>
+<h4>pão brioche, 2 blend de carne, queijo cheddar , cebola caramelizada , molho barbecue,molho cheddar</h4>
+<p>R$ 22,00</p>
+<button onclick="addItem('premiun',22)">Adicionar</button>
+</div>
+
+<div class="item">
+<img src="https://i.imgur.com/5KXgq0E.jpg">
+<h3>burguer raiz</h3>
+<h4>pão brioche, blend de carne, queijo mussarela , cebola caramelizada , tomate , alface, molho barbecue , maionese verde</h4>
+<p>R$ 19,00</p>
+<button onclick="addItem('burguer raiz',19)">Adicionar</button>
+</div>
+
+
+<div class="item">
+<img src="https://i.imgur.com/5KXgq0E.jpg">
+<h3>smach</h3>
+<h4>pão brioche, 2 blend de carne, queijo cheddar , cebola caramelizada , tomate , molho barbecue , molho verde</h4>
+<p>R$ 22,00</p>
+<button onclick="addItem('smach',22)">Adicionar</button>
+</div>
+
+
+<div class="item">
+<img src="https://i.imgur.com/5KXgq0E.jpg">
+<h3>super bacon</h3>
+<h4>pão brioche, blend de carne, queijo cheddar , cebola caramelizada , tomate , bacon em pedaços , molho cheddar , alface</h4>
+<p>R$ 20,00</p>
+<button onclick="addItem('super bacon',20)">Adicionar</button>
+</div>
+
+
+
+
+<div class="item">
+<img src="https://i.imgur.com/5KXgq0E.jpg">
+<h3>combo perfeito</h3>
+<h4>um dos deuse e um refrigerante lata 350 ml</h4>
+<p>R$ 23,00</p>
+<button onclick="addItem('combo perfeito',23)">Adicionar</button>
+</div>
+
+
+<div class="item">
+<img src="https://i.imgur.com/5KXgq0E.jpg">
+<h3>combo casal</h3>
+<h4>2 dus deuse e um refrigerante 1 litro</h4>
+<p>R$ 42,00</p>
+<button onclick="addItem('combo casal',42)">Adicionar</button>
+</div>
+
+<div class="item">
+<img src="https://i.imgur.com/5KXgq0E.jpg">
+<h3>coca cola</h3>
+<h4>lata 350 ml</h4>
+<p>R$ 6,00</p>
+<button onclick="addItem('coca cola',6)">Adicionar</button>
+</div>
+
+
+<div class="item">
+<img src="https://i.imgur.com/5KXgq0E.jpg">
+<h3>pepsi lata</h3>
+<h4>lata 350 ml</h4>
+<p>R$ 5,00</p>
+<button onclick="addItem('pepsi lata ',5)">Adicionar</button>
+</div>
+
+
+
+<div class="item">
+<img src="https://i.imgur.com/5KXgq0E.jpg">
+<h3>pepsi litro</h3>
+<h4>pepsi um litro</h4>
+<p>R$ 7,00</p>
+<button onclick="addItem('pepsi litro',7)">Adicionar</button>
+</div>
+
+
+
+
+
+ 
+</div>
+
+<div class="form">
+
+<h2>📦 Dados do Pedido</h2>
+
+<input type="text" id="nome" placeholder="Seu nome">
+
+<select id="bairro" onchange="calcularTotal()">
+<option value="Coplan">Coplan (Frete Grátis)</option>
+<option value="itapicuru">itapicuru (Frete Grátis)</option>
+<option value="inocoop">inocop (+R$6)</option>
+<option value="ana lucia">ana lucia (+R$5)</option>
+<option value="areal">areal (+R$7)</option>
+<option value="toquinha">toquinha (+R$6)</option>
+<option value="assembleia">assembleia (+R$6)</option>
+<option value="centro">centro (+R$6)</option>
+<option value="fonte do doutor">fonte do doutor (+R$6)</option>
+</select>
+
+<input type="text" id="endereco" placeholder="Endereço">
+
+<div class="bairros">
+Frete grátis: itapicuru, coplan <br>
+ 
+
+</div>
+
+<h3>💳 Forma de Pagamento</h3>
+<select id="pagamento">
+<option value="Dinheiro">Dinheiro</option>
+<option value="Pix">Pix</option>
+<option value="Crédito">Cartão de Crédito</option>
+<option value="Débito">Cartão de Débito</option>
+</select>
+
+<input type="number" id="troco" placeholder="Troco (se dinheiro)" />
+
+<div class="total" id="total">Total: R$ 0.00</div>
+
+<button class="whatsapp" onclick="enviarPedido()">Enviar Pedido no WhatsApp</button>
+<button class="cancelar" onclick="cancelarPedido()">Cancelar Pedido</button>
+
+</div>
+
+</div>
+
+<script>
+let carrinho = [];
+const chavePix = "75988128188"; // 🔥 COLOQUE SUA CHAVE PIX AQUI
+
+function addItem(nome, preco){
+    carrinho.push({nome, preco});
+    calcularTotal();
+}
+
+function calcularFrete(){
+    let bairro = document.getElementById("bairro").value;
+
+    if(bairro === "Centro" || bairro === "Bela Vista") return 0;
+    if(bairro === "Santa Luzia") return 5;
+    if(bairro === "Novo Horizonte") return 8;
+
+    return 0;
+}
+
+function calcularTotal(){
+    let total = 0;
+
+    carrinho.forEach(item => total += item.preco);
+
+    let frete = calcularFrete();
+    total += frete;
+
+    document.getElementById("total").innerText =
+        `Total: R$ ${total.toFixed(2)} (Frete: R$ ${frete})`;
+}
+
+function cancelarPedido(){
+    carrinho = [];
+    calcularTotal();
+    alert("Pedido cancelado!");
+}
+
+function enviarPedido(){
+    let nome = document.getElementById("nome").value;
+    let endereco = document.getElementById("endereco").value;
+    let bairro = document.getElementById("bairro").value;
+    let pagamento = document.getElementById("pagamento").value;
+    let troco = document.getElementById("troco").value;
+    let frete = calcularFrete();
+
+    if(carrinho.length === 0){
+        alert("Adicione itens!");
+        return;
+    }
+
+    let mensagem = `🍔 Minas Burguer\n`;
+    mensagem += `Nome: ${nome}\n\n`;
+
+    carrinho.forEach(item => {
+        mensagem += `🍔 ${item.nome} - R$${item.preco}\n`;
+    });
+
+    mensagem += `\n📍 Bairro: ${bairro}\n`;
+    mensagem += `🏠 Endereço: ${endereco}\n`;
+    mensagem += `🚚 Frete: R$${frete}\n`;
+    mensagem += `💳 Pagamento: ${pagamento}\n`;
+
+    if(pagamento === "Pix"){
+        mensagem += `📲 Chave PIX: ${chavePix}\n`;
+    }
+
+    if(pagamento === "Dinheiro" && troco){
+        mensagem += `💰 Troco para: R$${troco}\n`;
+    }
+
+    let totalTexto = document.getElementById("total").innerText;
+    mensagem += `\n${totalTexto}`;
+
+    let numero = "5599999999999";
+    let url = `https://wa.me/${numero}text=${encodeURIComponent(mensagem)}`;
+
+    window.open(url, '_blank');
+}
+</script>
+<footer class="footer">
+  <div class="footer-container">
+    <p>© criado por maicon/costa.</p>
+    <P>siga nus nas redes sociais</P>
+    <div class="social-icons">
+      
+      <a href="https://instagram.com" target="_blank">Instagram</a>
+      
+      
+    </div>
+  </div>
+</footer>
+</body>
+</html>
